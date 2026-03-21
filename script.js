@@ -1,11 +1,41 @@
+
+var timeout;
+
+
 const scroll = new LocomotiveScroll({
   el: document.querySelector("#main"),
   smooth: true,
 });
 
-function circileMouseFollower(){
+function skewCircleMouseFollower(){
+    var xscale = 1;
+    var yscale = 1;
+
+    var xprev = 0;
+    var yprev = 0;
+
     window.addEventListener("mousemove", (e)=>{
-        document.querySelector("#minicircle").style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        clearTimeout(timeout);
+
+        xscale = gsap.utils.clamp(.8, 1.2, e.clientX - xprev);
+        yscale = gsap.utils.clamp(.8, 1.2, e.clientY - yprev);
+
+        xprev = e.clientX;
+        yprev = e.clientY;
+
+        circileMouseFollower(xscale, yscale);
+
+        timeout = setTimeout(() => {
+            document.querySelector("#minicircle").style.transform = `translate(${e.clientX}px, ${e.clientY}px) scale(1, 1)`;
+        }, 100);
+ 
+    });
+
+}
+
+function circileMouseFollower(xscale, yscale){
+    window.addEventListener("mousemove", (e)=>{
+        document.querySelector("#minicircle").style.transform = `translate(${e.clientX}px, ${e.clientY}px) scale(${xscale}, ${yscale})`;
     });
 }
 
@@ -36,5 +66,6 @@ function firstPageAnim(){
     })
 }
 
+skewCircleMouseFollower();
 circileMouseFollower();
 firstPageAnim();
