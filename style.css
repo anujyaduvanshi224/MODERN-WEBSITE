@@ -168,7 +168,7 @@ html, body{
 }
 
 .elem img{
-    display: none;
+    opacity: 0;
     height: 140%;
     position: absolute;
     z-index: 999;
